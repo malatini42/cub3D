@@ -20,6 +20,7 @@ MANDA_NAMES = cub_parser/cub_data.c \
 	graphics/events.c \
 	graphics/image_handlers.c \
 	graphics/init_free.c \
+	graphics/mlx_callbacks.c \
 	graphics/utils.c \
 	ray_casting/calculate.c \
 	ray_casting/math.c \
@@ -42,6 +43,7 @@ BONUS_COMMONS = cub_parser/cub_data.c \
 	graphics/events_win.c \
 	graphics/image_handlers.c \
 	graphics/init_free.c \
+	graphics/mlx_callbacks.c \
 	graphics/utils.c \
 	minimap/minimap.c \
 	minimap/minimap_utils.c \
