@@ -28,11 +28,11 @@
 # include "cub3D_raycasting.h"
 
 # ifdef __linux__
-#  include "mlx_linux.h"
+#  include "mlx.h"
 #  define USING_LINUX	1
 
 # else
-#  include "../../../mlx_mac/mlx.h"
+#  include "mlx.h"
 #  define USING_LINUX	0
 
 int		mlx_destroy_display(void *mlx_ptr);

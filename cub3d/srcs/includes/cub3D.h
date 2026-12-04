@@ -27,10 +27,15 @@
 # include "cub3D_graphics.h"
 # include "cub3D_raycasting.h"
 
-# include "../../../mlx_mac/mlx.h"
-# define USING_LINUX	0
+# ifdef __linux__
+#  include "mlx.h"
+#  define USING_LINUX	1
+# else
+#  include "mlx.h"
+#  define USING_LINUX	0
 
 int		mlx_destroy_display(void *mlx_ptr);
+# endif
 
 /*	==== MISC FUNCTIONS ==== */
 

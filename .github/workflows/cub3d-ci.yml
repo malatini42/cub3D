@@ -1,0 +1,41 @@
+name: cub3D CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux MiniLibX dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libbsd-dev
+          git init mlx_linux
+          git -C mlx_linux remote add origin https://github.com/42Paris/minilibx-linux.git
+          git -C mlx_linux fetch --depth 1 origin f07d00f07c5c652223f505b526f84dab73cf2598
+          git -C mlx_linux checkout FETCH_HEAD
+          make -C mlx_linux
+      - name: Build mandatory and bonus targets
+        run: make -C cub3d fclean all bonus
+      - name: Build with Clang
+        run: make -C cub3d fclean all CC=clang
+
+  norminette:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install norminette==3.3.60
+      - run: norminette cub3d/srcs/includes/cub3D.h cub3d/srcs/includes/cub3D_defines.h cub3d/bonus/includes/cub3D.h cub3d/bonus/includes/cub3D_defines.h
