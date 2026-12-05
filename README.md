@@ -1,13 +1,33 @@
-# cub3d 📚
+# 🧭 cub3D — explorer un labyrinthe en vue subjective
 
-<img src="https://github.com/42cursus/cub3D/blob/master/cub3d.gif" width="80%">
+> Un fichier de carte 2D devient une scène 3D grâce au ray casting.
 
-Cub3D - 2021 (Common Core).
+![Démo de cub3D](./cub3d.gif)
 
-- Team project: with @qdam 💯
-- Actual Status: validated (28/08/2021)
+## 🎯 Le défi
 
-[Watch](https://youtu.be/eHjNrb-DqWY)
+Cub3D parse un fichier `.cub` (textures, couleurs, carte et position de départ), puis calcule les rayons de vue pour dessiner une perspective pseudo-3D. Le joueur peut se déplacer dans le labyrinthe; la variante bonus ajoute notamment une mini-carte et des contrôles complémentaires.
 
-<img width="1117" alt="norminette" src="https://github.com/malatinipro/cub3D/assets/77189438/c159f1ee-c3f1-4d03-87fb-2e3200c47bda">
-<img width="1118" alt="test" src="https://github.com/malatinipro/cub3D/assets/77189438/21f2f560-b017-4906-a71c-3f944b0c2c37">
+C’est un projet réalisé à deux avec **@qdam**. Il relie parsing, géométrie, calcul numérique et rendu graphique.
+
+## 🧠 Notions travaillées
+
+- ray casting, vecteurs et distance aux murs;
+- lecture et validation d’une carte et de ses textures;
+- buffers d’image et affichage pixel par pixel;
+- boucle de rendu, clavier et événements;
+- partage d’un projet C et intégration des contributions.
+
+## 🛠️ Compiler et lancer
+
+```sh
+cd cub3d
+make
+./cub3D maps/map0.cub
+```
+
+La variante bonus se construit avec `make bonus`; les règles exactes et dépendances graphiques sont décrites dans le Makefile. Le dépôt contient une fiche de correction historique dans `cub3d/FichedecorrectionCUB3D.pdf`.
+
+## 📅 Repère historique
+
+Projet du Common Core réalisé en **2021**, validé le **28 août 2021**. Les résultats et captures présents ici sont ceux de cette version du projet.
