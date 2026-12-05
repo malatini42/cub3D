@@ -29,3 +29,7 @@ to a different MiniLibX checkout when needed.
 
 <img width="1117" alt="norminette" src="https://github.com/malatinipro/cub3D/assets/77189438/c159f1ee-c3f1-4d03-87fb-2e3200c47bda">
 <img width="1118" alt="test" src="https://github.com/malatinipro/cub3D/assets/77189438/21f2f560-b017-4906-a71c-3f944b0c2c37">
+
+## Windows
+
+Use [WSL 2 with Ubuntu 24.04](WINDOWS.md) to build and run this POSIX project on Windows.
