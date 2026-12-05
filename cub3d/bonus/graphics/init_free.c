@@ -26,10 +26,10 @@ static inline char	*load_wall_textures(t_cub_data *cub, t_game *game)
 
 static inline void	hook_events(t_game *game)
 {
-	mlx_loop_hook(game->ptr, on_loop, game);
-	mlx_hook(game->win, 17, 0L, on_destroy_win, game);
-	mlx_hook(game->win, 02, 1L << 0, on_key_press, game);
-	mlx_hook(game->win, 03, 1L << 1, on_key_release, game);
+	mlx_loop_hook(game->ptr, mlx_game_callback(on_loop), game);
+	mlx_hook(game->win, 17, 0L, mlx_game_callback(on_destroy_win), game);
+	mlx_hook(game->win, 02, 1L << 0, mlx_key_callback(on_key_press), game);
+	mlx_hook(game->win, 03, 1L << 1, mlx_key_callback(on_key_release), game);
 	return ;
 }
 

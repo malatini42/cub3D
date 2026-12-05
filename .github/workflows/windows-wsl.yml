@@ -1,0 +1,41 @@
+name: Windows WSL build and tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-wsl:
+    name: Windows runner (Ubuntu 24.04 via WSL)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install Ubuntu 24.04 on WSL
+        uses: Ubuntu/WSL/.github/actions/wsl-install@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+      - name: Check out the exact commit inside WSL
+        uses: Ubuntu/WSL/.github/actions/wsl-checkout@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+          working-dir: ~/src/cub3D
+      - name: Build and run the project checks
+        uses: Ubuntu/WSL/.github/actions/wsl-bash@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+          working-dir: ~/src/cub3D
+          exec: |
+            set -euo pipefail
+            sudo apt-get update
+            sudo apt-get install --yes build-essential clang libx11-dev libxext-dev libbsd-dev
+            git init mlx_linux
+            git -C mlx_linux remote add origin https://github.com/42Paris/minilibx-linux.git
+            git -C mlx_linux fetch --depth 1 origin f07d00f07c5c652223f505b526f84dab73cf2598
+            git -C mlx_linux checkout FETCH_HEAD
+            make -C mlx_linux
+            make -C cub3d fclean all bonus
+            make -C cub3d fclean all CC=clang

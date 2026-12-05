@@ -15,6 +15,8 @@
 
 # include "cub3D_structs.h"
 
+typedef int		t_cb(void);
+
 char	*init_graphics(t_cub_data *cub, t_game *game);
 t_color	create_tgrb(t_color t, t_color r, t_color g, t_color b);
 t_color	get_px(int x, int y, t_img *img);
@@ -32,5 +34,8 @@ int		on_key_press(int key, t_game *game);
 int		on_key_release(int key, t_game *game);
 int		on_loop(t_game *game);
 int		on_mouse_move(int x, int y, t_game *game);
+
+t_cb	*mlx_game_callback(int (*callback)(t_game *));
+t_cb	*mlx_key_callback(int (*callback)(int, t_game *));
 
 #endif

@@ -37,9 +37,9 @@ char	*init_graphics(t_cub_data *cub, t_game *game)
 		return (WINDOW_IMG_INIT);
 	game->flo = create_tgrb(0, cub->f_r, cub->f_g, cub->f_b);
 	game->cei = create_tgrb(0, cub->c_r, cub->c_g, cub->c_b);
-	mlx_hook(game->win, 2, 1L << 0, on_key, game);
-	mlx_hook(game->win, 17, 0L, on_destroy_win, game);
-	mlx_loop_hook(game->ptr, on_loop, game);
+	mlx_hook(game->win, 2, 1L << 0, mlx_key_callback(on_key), game);
+	mlx_hook(game->win, 17, 0L, mlx_game_callback(on_destroy_win), game);
+	mlx_loop_hook(game->ptr, mlx_game_callback(on_loop), game);
 	return (load_wall_textures(cub, game));
 }
 

@@ -14,6 +14,7 @@
 # define CUB3D_STRUCTS_H
 
 typedef struct s_list	t_list;
+
 typedef unsigned int	t_color;
 
 typedef enum e_direction

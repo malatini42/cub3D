@@ -17,7 +17,7 @@
 # include <stdio.h>
 # include <errno.h>
 # include "libft.h"
-# include "../../mlx_mac/mlx.h"
+# include "mlx.h"
 # include "cub3D_errors.h"
 
 typedef struct s_cub_data
